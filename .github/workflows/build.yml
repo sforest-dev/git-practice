@@ -4,23 +4,24 @@ on:
   push:
     branches: [ main, practice-fixes ]
   pull_request:
-     branches: [ main ]
+    branches: [ main ]
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-    -name: Checkout repository
-     uses: actions/checkout@v3
+      - name: Checkout repository
+        uses: actions/checkout@v3
 
-    -name: Install C++ compiler
-     run: sudo apt-get update && sudo apt-get install -y g++
+      - name: Install C++ compiler
+        run: sudo apt-get update && sudo apt-get install -y g++
 
-    -name: Build project
-     run: |
-       if [ -f main.cpp ]; then
-         g++ main.cpp -o main
-       else
-         echo "No main.cpp file found, skipping build."
-       fi
+      - name: Build project
+        run: |
+          if [ -f main.cpp ]; then
+            g++ main.cpp -o main
+          else
+            echo "No main.cpp file found, skipping build."
+          fi
+
